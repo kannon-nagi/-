@@ -1,2 +1,124 @@
-觀音テスト<br>
-觀音テスト２
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ガチャゲーム</title>
+<style>
+body {
+    font-family: sans-serif;
+    text-align: center;
+    background: linear-gradient(#1e3c72, #2a5298);
+    color: white;
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    margin-top: 30px;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    background: gold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+#result {
+    margin-top: 40px;
+    font-size: 24px;
+}
+
+.card {
+    margin-top: 20px;
+    padding: 30px;
+    border-radius: 15px;
+    display: inline-block;
+    font-size: 28px;
+    min-width: 200px;
+}
+
+.common { background: gray; }
+.rare { background: blue; }
+.super { background: purple; }
+.ultra { background: gold; color: black; }
+
+.loading {
+    font-size: 22px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0.3; }
+}
+</style>
+</head>
+<body>
+
+<h1>🎰 ガチャゲーム 🎰</h1>
+<button onclick="drawGacha()">ガチャを引く！</button>
+
+<div id="result"></div>
+
+<script>
+const characters = [
+    { name: "スライム", rarity: "common", rate: 50 },
+    { name: "ゴブリン", rarity: "common", rate: 30 },
+    { name: "ナイト", rarity: "rare", rate: 12 },
+    { name: "ドラゴン", rarity: "super", rate: 6 },
+    { name: "神龍", rarity: "ultra", rate: 2 }
+];
+
+function drawGacha() {
+    const resultDiv = document.getElementById("result");
+    resultDiv.innerHTML = '<div class="loading">ガチャ中...</div>';
+
+    setTimeout(() => {
+        let rand = Math.random() * 100;
+        let sum = 0;
+        let selected = null;
+
+        for (let char of characters) {
+            sum += char.rate;
+            if (rand < sum) {
+                selected = char;
+                break;
+            }
+        }
+
+        showResult(selected);
+    }, 2000);
+}
+
+function showResult(char) {
+    const resultDiv = document.getElementById("result");
+
+    let rarityText = {
+        common: "★",
+        rare: "★★",
+        super: "★★★",
+        ultra: "★★★★"
+    };
+
+    resultDiv.innerHTML = `
+        <div class="card ${char.rarity}">
+            ${rarityText[char.rarity]}<br>
+            ${char.name}
+        </div>
+    `;
+
+    if (char.rarity === "ultra") {
+        alert("✨ウルトラレア！！！✨");
+    }
+}
+</script>
+
+</body>
+</html>
